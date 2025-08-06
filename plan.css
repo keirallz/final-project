@@ -1,0 +1,313 @@
+/* 
+    plan.css
+    Author: Keira Lazareva
+    Date: 08/06/2025
+    Final modern, clean design with 3x2 gallery, elegant fonts, and minimal navigation.
+*/
+
+/* Global Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Lato', sans-serif; /* More modern, clean look */
+    background-color: #f9fafb;
+    color: #2e3a3f;
+    line-height: 1.8;
+}
+
+/* Header - Gradient Banner (Default for all pages) */
+header {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #2c3e50;
+    background: linear-gradient(to right, #cde0e7, #f9e4d4); /* Gradient banner */
+    border-bottom: 2px solid #e6e6e6;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+header .subtitle {
+    font-size: 1.2rem;
+    color: #4a5a61;
+}
+
+/* Home Page Header with Image Banner (Overrides gradient) */
+.home-header {
+    background: url('banner.jpg') center/cover no-repeat;
+    color: white;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    padding: 6rem 1rem 4rem;
+    border-bottom: 2px solid #e6e6e6;
+}
+
+.home-header h1 {
+    font-size: 3rem;
+}
+
+.home-header .subtitle {
+    font-size: 1.3rem;
+    color: #f5f7f8;
+}
+
+/* Navigation (Default - for gradient pages) */
+nav {
+    margin-top: 1rem;
+}
+
+nav a {
+    color: #3b7d94;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #1f4f63;
+}
+
+/* Navigation (For Home Banner with Image) */
+.home-header nav a {
+    color: #ffffff;
+}
+
+.home-header nav a:hover {
+    color: #cde0e7;
+}
+
+/* Navigation */
+nav {
+    margin-top: 1rem;
+}
+
+nav a {
+    color: #f5f7f8; /* White links for banner contrast */
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #cde0e7;
+}
+
+/* Main Content */
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    animation: fadeIn 0.7s ease-in;
+}
+
+section {
+    margin-bottom: 2.5rem;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    color: #2f4f55;
+    font-size: 1.8rem;
+    border-bottom: 2px solid #e0e6e7;
+    padding-bottom: 0.4rem;
+    margin-bottom: 1.5rem;
+}
+
+p {
+    margin-bottom: 1.2rem;
+    font-size: 1.05rem;
+}
+
+/* Gallery Page - 3x2 Grid */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, auto);
+    gap: 15px;
+    padding: 0;
+    list-style: none;
+    margin-top: 1.5rem;
+}
+
+.gallery li {
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.4s ease;
+}
+
+.gallery img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.gallery li:hover img {
+    transform: scale(1.05);
+    filter: brightness(0.9);
+}
+
+/* Highlights Grid */
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 1.5rem;
+}
+
+.highlight-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    padding-bottom: 1rem;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUp 0.6s ease forwards;
+}
+
+.highlight-card img,
+.highlight-card video {
+    width: 100%;
+    display: block;
+    border-bottom: 2px solid #f0f4f5;
+}
+
+.highlight-card h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 0.8rem 0 0.3rem;
+    color: #34595e;
+}
+
+.highlight-card p {
+    font-size: 0.95rem;
+    color: #4a5a61;
+    padding: 0 1rem;
+}
+
+.highlight-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* About Page Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+table th, table td {
+    border: 1px solid #d6e0e2;
+    padding: 12px;
+    text-align: left;
+    font-size: 1rem;
+}
+
+table th {
+    background-color: #f7f9fa;
+    font-weight: bold;
+}
+
+/* Contact Form */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 1.5rem;
+}
+
+form input, form textarea, form button {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    padding: 10px;
+    border: 1px solid #d6e0e2;
+    border-radius: 6px;
+}
+
+form textarea {
+    resize: vertical;
+}
+
+form button {
+    background-color: #3b7d94;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+form button:hover {
+    background-color: #1f4f63;
+    transform: scale(1.02);
+}
+
+/* Video Styling */
+video {
+    margin-top: 1rem;
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #6c7a7e;
+    margin: 2rem 0;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+    }
+
+    .home-header h1 {
+        font-size: 2.2rem;
+    }
+
+    main {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+}
